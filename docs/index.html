@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avenzo Data · 10 Production Apify Actors for n8n, Clay &amp; MCP AI Agents</title>
+  <meta name="description" content="Open-source n8n workflows, Clay HTTP recipes, and 1-file Claude/Cursor MCP config for 10 Pay-Per-Event Apify Actors by Avenzo Data: B2B enrichment, RAG Markdown, Whisper audio, ATS hiring signals, GEO AI-search auditing, and EU webshop compliance.">
+  <link rel="canonical" href="https://chatgpt20251991.github.io/avenzo-apify-n8n-clay-mcp-suite/">
+  <meta property="og:title" content="Avenzo Data · 10 Apify Actors for n8n, Clay &amp; MCP AI Agents">
+  <meta property="og:description" content="Ready-to-import n8n JSON templates, Clay enrichment recipes, and MCP configuration for 10 production Pay-Per-Event Apify Actors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chatgpt20251991.github.io/avenzo-apify-n8n-clay-mcp-suite/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Avenzo Data / Avenzo Digital",
+        "url": "https://avenzodigital.nl",
+        "sameAs": [
+          "https://apify.com/avenzodata",
+          "https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Avenzo Data Apify Actor Suite",
+        "numberOfItems": 10,
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "Website Contact, Tech Stack & Tracking Pixel Enricher", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/website-contact-pixel-enricher"}},
+          {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "Google News & RSS to Clean LLM Markdown Monitor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/google-news-markdown-monitor"}},
+          {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "Website Screenshot, PDF & Visual Diff Monitor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/website-screenshot-pdf-diff"}},
+          {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "ATS Direct Jobs & B2B Hiring Signals Engine", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/ats-jobs-hiring-signals-engine"}},
+          {"@type": "ListItem", "position": 5, "item": {"@type": "SoftwareApplication", "name": "EU Webshop Compliance & Conversion X-Ray Auditor", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/eu-webshop-xray"}},
+          {"@type": "ListItem", "position": 6, "item": {"@type": "SoftwareApplication", "name": "Universal PDF, DOCX, Excel & PowerPoint to RAG Markdown", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/pdf-docx-excel-markdown"}},
+          {"@type": "ListItem", "position": 7, "item": {"@type": "SoftwareApplication", "name": "GEO & AI Search Visibility Auditor", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/geo-ai-search-auditor"}},
+          {"@type": "ListItem", "position": 8, "item": {"@type": "SoftwareApplication", "name": "Multi-Platform Keyword Autocomplete & Intent Miner", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/multi-keyword-autocomplete"}},
+          {"@type": "ListItem", "position": 9, "item": {"@type": "SoftwareApplication", "name": "Audio, Podcast & Meeting Whisper Transcriber", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/audio-podcast-transcriber"}},
+          {"@type": "ListItem", "position": 10, "item": {"@type": "SoftwareApplication", "name": "App Store & Google Play Reviews, Rankings & ASO Intel", "applicationCategory": "BusinessApplication", "operatingSystem": "Cloud", "url": "https://apify.com/avenzodata/appstore-googleplay-intel"}}
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #0b1120; --card: #111a2e; --border: #1e2d4d; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; color: #fff; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: var(--text); text-decoration: none; font-size: .92rem; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+    nav a.primary { background: var(--accent); color: #06121f; border-color: var(--accent); font-weight: 700; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 12px; color: #fff; }
+    .hero p { max-width: 780px; color: var(--muted); font-size: 1.05rem; margin: 0 0 20px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0 32px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat strong { display: block; font-size: 1.35rem; color: #fff; }
+    .stat span { font-size: .85rem; color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filters button { cursor: pointer; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: .88rem; }
+    .filters button.active { background: var(--accent); color: #06121f; border-color: var(--accent); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--green); background: rgba(52,211,153,.12); padding: 3px 9px; border-radius: 999px; width: fit-content; }
+    .card h2 { margin: 0; font-size: 1.06rem; color: #fff; }
+    .card p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .meta { font-size: .82rem; color: #cbd5e1; border-top: 1px solid var(--border); padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-block; text-decoration: none; background: #1d4ed8; color: #fff; font-weight: 600; font-size: .84rem; padding: 7px 12px; border-radius: 8px; }
+    section { margin-top: 44px; }
+    h2.sec { font-size: 1.4rem; color: #fff; margin: 0 0 12px; }
+    pre { background: #070c17; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: .84rem; color: #bae6fd; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .box ul { padding-left: 18px; margin: 8px 0 0; color: var(--muted); }
+    .box li { margin-bottom: 8px; }
+    .box a { color: var(--accent); text-decoration: none; }
+    footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Avenzo <span>Data</span> · Apify + n8n + Clay + MCP Suite</div>
+      <nav>
+        <a href="https://apify.com/avenzodata" class="primary">Apify Store Profile</a>
+        <a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite">GitHub Repo</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://avenzodigital.nl">Avenzo Digital</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>10 Production Apify Actors for AI Agents, B2B Lead Gen &amp; Automation</h1>
+      <p>Zero monthly actor rental. Transparent Pay-Per-Event pricing with up to 50% automatic Apify tier discounts (Bronze through Diamond), plus 57 pre-configured public Actor Tasks, importable n8n workflows, Clay HTTP recipes, and a 1-file Claude/Cursor MCP config.</p>
+      <div class="stats">
+        <div class="stat"><strong>10 Live Actors</strong><span>Pay-Per-Event · 0 rental fee</span></div>
+        <div class="stat"><strong>57 Public Tasks</strong><span>Ready-to-run Store templates</span></div>
+        <div class="stat"><strong>100% Cloud Tested</strong><span>Verified newest builds</span></div>
+        <div class="stat"><strong>n8n · Clay · MCP</strong><span>Copy-paste integrations</span></div>
+      </div>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filter Actors by category">
+      <button class="active" data-cat="all">All (10)</button>
+      <button data-cat="b2b">B2B &amp; Lead Gen (3)</button>
+      <button data-cat="ai">AI, RAG &amp; Audio (3)</button>
+      <button data-cat="compliance">Compliance &amp; Monitoring (2)</button>
+      <button data-cat="seo">SEO &amp; App Intel (2)</button>
+    </div>
+
+    <div class="grid" id="actorGrid">
+      <article class="card" data-cat="b2b">
+        <div>
+          <span class="tag">B2B &amp; Lead Gen</span>
+          <h2>1. Website Contact, Tech Stack &amp; Tracking Pixel Enricher</h2>
+          <p>Extract verified emails, phones, LinkedIn URLs, 45+ CMS/marketing tech fingerprints, Meta/GA4/TikTok pixels, and live MX/SPF/DMARC DNS records from any domain list.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/website-contact-pixel-enricher">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div>
+          <span class="tag">AI, RAG &amp; News</span>
+          <h2>2. Google News &amp; RSS to Clean LLM Markdown Monitor</h2>
+          <p>Turn Google News queries and RSS/Atom feeds into clean, token-efficient Markdown articles using Readability + Turndown for LLM agents and Slack digests.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/google-news-markdown-monitor">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="compliance">
+        <div>
+          <span class="tag">Compliance &amp; Monitoring</span>
+          <h2>3. Website Screenshot, PDF &amp; Visual Diff Monitor</h2>
+          <p>Capture Retina desktop/mobile PNGs, full PDF archives, cookie-banner dismissal, and pixel-level visual diff alerts against persistent Key-Value Store baselines.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/website-screenshot-pdf-diff">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="b2b">
+        <div>
+          <span class="tag">B2B &amp; Lead Gen</span>
+          <h2>4. ATS Direct Jobs &amp; B2B Hiring Signals Engine</h2>
+          <p>Extract fresh job openings directly from Greenhouse, Lever, Ashby, Recruitee, Teamtailor, Workable, and Personio career boards with zero stale aggregators.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/ats-jobs-hiring-signals-engine">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="compliance">
+        <div>
+          <span class="tag">Compliance &amp; E-Commerce</span>
+          <h2>5. EU Webshop Compliance &amp; Conversion X-Ray Auditor</h2>
+          <p>Audit pre-consent tracking cookies (GDPR/AP), Consent Mode v2, EAA WCAG 2.2 AA accessibility (axe-core), SPF/DMARC deliverability, and generate white-label scorecards.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/eu-webshop-xray">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div>
+          <span class="tag">AI, RAG &amp; Docs</span>
+          <h2>6. Universal PDF, DOCX, Excel &amp; PowerPoint to RAG Markdown</h2>
+          <p>Convert PDF, Word, Excel, CSV, and PowerPoint files into clean Markdown, structured JSON tables, and token-sized RAG chunks with overlap.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/pdf-docx-excel-markdown">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="seo">
+        <div>
+          <span class="tag">GEO &amp; AI Search</span>
+          <h2>7. GEO &amp; AI Search Visibility Auditor</h2>
+          <p>Score domains 0 to 100 on AI-search readiness: GPTBot/ClaudeBot/PerplexityBot robots access, llms.txt manifests, Schema.org JSON-LD graphs, and citation structure.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/geo-ai-search-auditor">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="seo">
+        <div>
+          <span class="tag">SEO &amp; Keyword Mining</span>
+          <h2>8. Multi-Platform Keyword Autocomplete &amp; Intent Miner</h2>
+          <p>Mine real buyer-intent autocomplete suggestions simultaneously across Google, YouTube, Amazon, Bing, and DuckDuckGo with A to Z and question modifiers.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/multi-keyword-autocomplete">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div>
+          <span class="tag">AI &amp; Audio Whisper</span>
+          <h2>9. Audio, Podcast &amp; Meeting Whisper Transcriber</h2>
+          <p>Built-in local faster-whisper + ffmpeg inside the container: transcribe MP3, WAV, M4A, MP4, and Podcast RSS feeds with zero external API keys required (plus optional BYOK).</p>
+        </div>
+        <div class="meta"><span>PPE · Zero external API key</span><a class="btn" href="https://apify.com/avenzodata/audio-podcast-transcriber">Run on Apify</a></div>
+      </article>
+
+      <article class="card" data-cat="b2b">
+        <div>
+          <span class="tag">App Store &amp; ASO</span>
+          <h2>10. App Store &amp; Google Play Reviews, Rankings &amp; ASO Intel</h2>
+          <p>Pull iOS App Store and Google Play metadata, top charts, keyword rankings, and 1 to 3 star complaint reviews for product research and competitor monitoring.</p>
+        </div>
+        <div class="meta"><span>PPE · Up to 50% tier off</span><a class="btn" href="https://apify.com/avenzodata/appstore-googleplay-intel">Run on Apify</a></div>
+      </article>
+    </div>
+
+    <section>
+      <h2 class="sec">1-Minute Integration: Claude Desktop, Cursor &amp; n8n</h2>
+      <div class="two">
+        <div class="box">
+          <strong>Importable n8n Workflows &amp; Clay Recipes</strong>
+          <ul>
+            <li><a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/n8n-workflows/01-google-maps-to-enriched-leads.json">n8n #1: Domain List to Contact, Tech Stack &amp; DMARC Enriched CRM Leads</a></li>
+            <li><a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/n8n-workflows/02-brand-competitor-news-rag-slack.json">n8n #2: Competitor Google News to Clean RAG Markdown Slack Briefing</a></li>
+            <li><a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/n8n-workflows/03-ats-hiring-signals-outreach.json">n8n #3: Direct ATS Hiring Signals to Personalized B2B Outreach Trigger</a></li>
+            <li><a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/clay-recipes.md">All 10 Clay HTTP API Enrichment Column Recipes</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Need Custom EU Compliance, sGTM, EAA or AI Automation?</strong>
+          <p style="color:var(--muted);margin-top:8px;">Avenzo Digital builds 48-hour Consent Mode v2 / server-side GTM implementations, EAA WCAG 2.2 AA accessibility fixes, DE 2027 XRechnung / BE Peppol bridges, and custom Apify/n8n pipelines for European webshops and agencies.</p>
+          <p style="margin-top:12px;"><a class="btn" href="https://avenzodigital.nl">Visit avenzodigital.nl</a></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px;color:#fff;font-size:1rem;">Claude / Cursor MCP Configuration (<code>mcp-config.json</code>)</h3>
+      <pre>{
+  "mcpServers": {
+    "apify-avenzo-suite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "avenzodata/website-contact-pixel-enricher,avenzodata/google-news-markdown-monitor,avenzodata/website-screenshot-pdf-diff,avenzodata/ats-jobs-hiring-signals-engine,avenzodata/eu-webshop-xray,avenzodata/pdf-docx-excel-markdown,avenzodata/geo-ai-search-auditor,avenzodata/multi-keyword-autocomplete,avenzodata/audio-podcast-transcriber,avenzodata/appstore-googleplay-intel"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}</pre>
+    </section>
+
+    <footer>
+      <span>Built by <a href="https://apify.com/avenzodata">Avenzo Data</a> &amp; <a href="https://avenzodigital.nl">Avenzo Digital</a> · MIT Licensed Open-Source Integration Kit</span>
+      <span><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a> · <a href="https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/releases">Releases</a></span>
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('#actorGrid .card');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      cards.forEach(c => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none'; });
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Avenzo Data: 10 Production Apify Actors for AI Agents, n8n, Clay & MCP
+
+> Official documentation index and LLM manifest for Avenzo Data (https://apify.com/avenzodata) and Avenzo Digital (https://avenzodigital.nl). All 10 Apify Actors run on transparent Pay-Per-Event pricing with zero monthly rental fees and up to 50% automatic Apify tier discounts.
+
+## Live Apify Store Actors (avenzodata)
+
+- [Website Contact, Tech Stack & Tracking Pixel Enricher](https://apify.com/avenzodata/website-contact-pixel-enricher): Extract emails, phone numbers, social links, 45+ CMS/marketing tools, Meta/GA4/TikTok tracking pixels, and live MX/SPF/DMARC DNS records for B2B lead enrichment.
+- [Google News & RSS to Clean LLM Markdown Monitor](https://apify.com/avenzodata/google-news-markdown-monitor): Convert Google News queries and RSS/Atom feeds into clean Readability + Turndown Markdown ready for LLM and RAG pipelines.
+- [Website Screenshot, PDF & Visual Diff Monitor](https://apify.com/avenzodata/website-screenshot-pdf-diff): Capture full-page desktop/mobile screenshots, PDF compliance archives, cookie-banner dismissal, and pixel-level visual diff change detection.
+- [ATS Direct Jobs & B2B Hiring Signals Engine](https://apify.com/avenzodata/ats-jobs-hiring-signals-engine): Scrape direct company career boards on Greenhouse, Lever, Ashby, Recruitee, Teamtailor, Workable, and Personio to capture high-intent B2B hiring signals.
+- [EU Webshop Compliance & Conversion X-Ray Auditor](https://apify.com/avenzodata/eu-webshop-xray): Audit EU webshops for pre-consent cookies (GDPR/AP), Consent Mode v2, EAA WCAG 2.2 AA accessibility (axe-core), SPF/DMARC deliverability, and generate white-label scorecards.
+- [Universal PDF, DOCX, Excel & PowerPoint to RAG Markdown](https://apify.com/avenzodata/pdf-docx-excel-markdown): Parse PDF, DOCX, XLSX, CSV, and PPTX documents into clean Markdown, JSON tables, and token-sized RAG chunks.
+- [GEO & AI Search Visibility Auditor](https://apify.com/avenzodata/geo-ai-search-auditor): Audit domain readiness for ChatGPT, Perplexity, Claude, and Google AI Overviews (robots.txt AI crawler access, llms.txt manifests, Schema.org JSON-LD graphs, and citation structure).
+- [Multi-Platform Keyword Autocomplete & Intent Miner](https://apify.com/avenzodata/multi-keyword-autocomplete): Mine real-time search autocomplete keywords across Google, YouTube, Amazon, Bing, and DuckDuckGo with A to Z and question modifiers.
+- [Audio, Podcast & Meeting Whisper Transcriber](https://apify.com/avenzodata/audio-podcast-transcriber): Transcribe MP3, WAV, M4A, MP4 audio/video and Podcast RSS feeds using built-in local faster-whisper and ffmpeg with zero external API keys required.
+- [App Store & Google Play Reviews, Rankings & ASO Intel](https://apify.com/avenzodata/appstore-googleplay-intel): Extract iOS App Store and Google Play app metadata, top charts, keyword rankings, and star-filtered reviews for ASO and competitor intelligence.
+
+## Open-Source Integration Templates
+
+- [GitHub Repository](https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite)
+- [Claude / Cursor MCP Configuration](https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/mcp-config.json)
+- [Clay HTTP API Recipes (All 10 Actors)](https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/blob/main/clay-recipes.md)
+- [n8n Workflow Templates](https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/tree/main/n8n-workflows)
+
+## B2B Services (Europe / Benelux / DACH)
+
+- [Avenzo Digital](https://avenzodigital.nl): 48-hour Consent Mode v2 and server-side GTM implementation, EAA WCAG 2.2 AA accessibility remediation, DE 2027 XRechnung and BE Peppol BIS 3.0 e-invoicing integration, and custom AI automation.
