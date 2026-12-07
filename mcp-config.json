@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "avenzodata-apify-suite-stdio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "avenzodata/website-contact-pixel-enricher,avenzodata/google-news-markdown-monitor,avenzodata/website-screenshot-pdf-diff,avenzodata/ats-jobs-hiring-signals-engine,avenzodata/eu-webshop-xray,avenzodata/pdf-docx-excel-markdown,avenzodata/geo-ai-search-auditor,avenzodata/multi-keyword-autocomplete,avenzodata/audio-podcast-transcriber,avenzodata/appstore-googleplay-intel"
+      ],
+      "env": {
+        "APIFY_TOKEN": "REPLACE_WITH_YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "avenzodata-apify-suite-remote": {
+      "url": "https://mcp.apify.com/?actors=avenzodata/website-contact-pixel-enricher,avenzodata/google-news-markdown-monitor,avenzodata/website-screenshot-pdf-diff,avenzodata/ats-jobs-hiring-signals-engine,avenzodata/eu-webshop-xray,avenzodata/pdf-docx-excel-markdown,avenzodata/geo-ai-search-auditor,avenzodata/multi-keyword-autocomplete,avenzodata/audio-podcast-transcriber,avenzodata/appstore-googleplay-intel",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
