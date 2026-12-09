@@ -1,0 +1,153 @@
+{
+  "name": "Avenzo Data: EU Webshop Compliance X-Ray + GEO AI Audit Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "targetDomains",
+              "value": "https://example-shop-1.nl,https://example-shop-2.be"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config-domains",
+      "name": "Target Webshops Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/avenzodata~eu-webshop-xray/run-sync-get-dataset-items?timeout=240",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: $json.targetDomains.split(',').map(u => u.trim()).filter(Boolean), checkCookies: true, checkAccessibility: true, checkDns: true }) }}",
+        "options": {}
+      },
+      "id": "apify-webshop-xray",
+      "name": "Run EU Webshop X-Ray (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/avenzodata~geo-ai-search-auditor/run-sync-get-dataset-items?timeout=180",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: $json.targetDomains.split(',').map(u => u.trim()).filter(Boolean) }) }}",
+        "options": {}
+      },
+      "id": "apify-geo-auditor",
+      "name": "Run GEO & AI Search Auditor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 400]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.overallRiskScore || $json.dealScore || 0 }}",
+              "operation": "largerEqual",
+              "value2": 50
+            }
+          ]
+        }
+      },
+      "id": "filter-high-risk",
+      "name": "Filter High-Priority Audits (>= 50)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [940, 220]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Target Webshops Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Target Webshops Config": {
+      "main": [
+        [
+          {
+            "node": "Run EU Webshop X-Ray (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Run GEO & AI Search Auditor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run EU Webshop X-Ray (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Audits (>= 50)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "publisher": "Avenzo Data / Avenzo Digital (https://avenzodigital.nl)"
+  }
+}

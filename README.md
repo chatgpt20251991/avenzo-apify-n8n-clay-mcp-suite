@@ -25,12 +25,23 @@ Built by **Avenzo Digital** (`https://avenzodigital.nl`). Zero secrets included;
 
 ## What Is Inside This Repository
 
-1. **`n8n-workflows/`** (3 importable JSON blueprints):
+1. **`n8n-workflows/`** (4 importable JSON blueprints):
    - `01-google-maps-to-enriched-crm.json`: Google Maps -> Contact/Ad-Pixel/DMARC Enricher via `apifyDatasetId` -> Pitch Score filter -> HubSpot, Google Sheets & Slack.
    - `02-brand-competitor-news-digest.json`: Daily brand & competitor news -> clean Markdown -> deduplication -> OpenAI Executive Summary -> Slack & Email.
    - `03-ats-hiring-signals-outbound.json`: Weekly ATS hiring velocity scan -> high-intent filter -> Contact Enricher -> Clay Webhook & HubSpot.
+   - `04-eu-webshop-xray-compliance-pipeline.json`: Automated EU Webshop X-Ray (AP pre-consent cookies, Consent Mode v2, EAA WCAG 2.2, DMARC) + GEO AI Search Visibility audit.
 2. **`clay-recipes.md`**: Copy-paste Clay HTTP API column configurations + JSONPath extractions for all 10 Apify Actors.
 3. **`mcp-config.json`**: Ready-to-use `stdio` and `remote` MCP server config to expose all 10 Actors directly inside Claude Desktop, Cursor, or Windsurf.
+
+## Technical Implementation Guides (NL / EU)
+
+Published by **Avenzo Digital** ([avenzodigital.nl/kennis/](https://avenzodigital.nl/kennis/)):
+
+- [Google Consent Mode v2 & AP Cookie Compliance Guide](https://avenzodigital.nl/kennis/google-consent-mode-v2-ap-cookies/)
+- [EAA & WCAG 2.2 AA Webshop Checklist](https://avenzodigital.nl/kennis/eaa-wcag-2-2-webshop-checklist/)
+- [GEO & AI Search Visibility (ChatGPT, Perplexity & Google AI)](https://avenzodigital.nl/kennis/geo-ai-vindbaarheid-chatgpt-perplexity/)
+- [SPF, DKIM & DMARC Setup Guide (p=reject without spam)](https://avenzodigital.nl/kennis/spf-dkim-dmarc-zakelijke-mail/)
+- [Done-for-you 48h Website Fixes & Compliance Sprints](https://avenzodigital.nl/website-fixes/) · [SEO, GEO, Google Ads & Meta Ads](https://avenzodigital.nl/seo-marketing/)
 
 ## Quick Start (MCP for Claude Desktop & Cursor)
 
