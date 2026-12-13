@@ -1,5 +1,7 @@
 # Avenzo Data: Benelux ERP MCP Server, EU n8n Stack, Clay HTTP Recipes & 10-Actor Apify Suite
 
+[![avenzo-apify-n8n-clay-mcp-suite MCP server](https://glama.ai/mcp/servers/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite/badges/score.svg)](https://glama.ai/mcp/servers/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite)
+
 Open-source B2B automation, compliance, and AI agent infrastructure built by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
 
 1. **`benelux-erp-mcp-server/`**: Standalone Streamable-HTTP Model Context Protocol (`@modelcontextprotocol/sdk`) server for **Bol.com Retailer API v10**, **AFAS Profit REST**, and **Teamleader Focus / Exact CRM** with Bearer auth, rate limiting, GDPR audit logging, and instant sandbox mode.
@@ -34,6 +36,13 @@ Published by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
 - [EAA & WCAG 2.2 AA Webshop Checklist](https://avenzodigital.nl/kennis/eaa-wcag-2-2-webshop-checklist/)
 - [GEO & AI Search Visibility Guide (ChatGPT, Perplexity & Google AI)](https://avenzodigital.nl/kennis/geo-ai-vindbaarheid-chatgpt-perplexity/)
 - [SPF, DKIM & DMARC Enforcement Guide](https://avenzodigital.nl/kennis/spf-dkim-dmarc-zakelijke-mail/)
+
+## Inspect & Test Online via Glama MCP Directory
+
+You can inspect our MCP server listing on [Glama MCP Servers](https://glama.ai/mcp/servers/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite) to:
+
+- Browse all exposed Bol.com Retailer v10, AFAS Profit, Teamleader/Exact CRM, and B2B X-Ray tools and check the server quality score.
+- Test the server online before local installation using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 
