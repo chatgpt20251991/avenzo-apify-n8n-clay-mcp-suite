@@ -1,31 +1,95 @@
 {
-  "name": "01 - Google Maps to Enriched CRM Leads (Apify Dataset Chaining)",
+  "name": "Generate enriched CRM leads from Google Maps with Apify, HubSpot and Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## Setup Guide (2 mins)\n1. Set environment variable `APIFY_API_TOKEN` in n8n (or replace the Authorization header with your Apify token).\n2. Replace `avenzodata` in the **Enrich via Contact & Pixel Actor** node URL with your Apify handle.\n3. Edit **Search & Filter Config** to target your niche (e.g. `tandarts Amsterdam`, `digital agency London`).\n4. Connect your **Google Sheets**, **HubSpot**, and **Slack** credentials (disable any destination you don't use).\n\n**How chaining works:** Node 2 runs `compass/crawler-google-places` and passes its `defaultDatasetId` directly into `contact-pixel-enricher` via `apifyDatasetId`: zero intermediate CSVs or manual exports!",
-        "height": 270,
-        "width": 520,
-        "color": 4
+        "content": "## Generate Enriched CRM Leads from Google Maps with Apify, HubSpot & Slack\n\n### Who is this for?\nB2B marketing agencies, RevOps engineers, and outbound sales teams that want qualified local or niche business leads enriched with verified emails, 40+ ad pixels, tech stack signals, and SPF/DMARC email security checks.\n\n### How it works\n1. **Trigger & Configure:** Runs on a weekly schedule (or manually) using your target search query, language, and minimum qualification score.\n2. **Chained Apify Discovery & Enrichment:** Runs `compass/crawler-google-places` and pipes its `defaultDatasetId` directly into `avenzodata/website-contact-pixel-enricher` via `apifyDatasetId` with zero CSV exports.\n3. **Normalize & Score:** Deduplicates domains, flattens emails, ad pixels (Meta, Google Ads, GA4), and DMARC status, and filters leads scoring `>= 50`.\n4. **Sync to CRM & Alert Sales:** Upserts qualified prospects to Google Sheets, creates Company records in HubSpot, and posts instant alerts in Slack.\n\n### Setup checklist (3 minutes)\n1. Create an **HTTP Header Auth** credential in n8n named `Apify API Header Auth` (`Name`: `Authorization`, `Value`: `Bearer YOUR_APIFY_TOKEN`) and attach it to the three Apify HTTP Request nodes.\n2. Open **Set Search & Score Thresholds** and customize `searchQuery`, `maxPlaces`, and `minPitchScore`.\n3. Connect your **Google Sheets**, **HubSpot**, and **Slack** credentials (or disable any destination node you do not need).\n\nBuilt by [Avenzo Digital](https://avenzodigital.nl).",
+        "height": 680,
+        "width": 470,
+        "color": 7
       },
       "id": "a1000001-0001-4000-8000-000000000001",
-      "name": "Sticky Note - Setup",
+      "name": "Sticky Note - Workflow Overview & Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -220,
-        -260
+        -760,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Search Parameters\nStart manually during testing or run automatically every Monday morning.\n\nCustomize your target niche (`searchQuery`), batch size (`maxPlaces`), language, minimum `pitchScore` threshold, and target Slack channel inside **Set Search & Score Thresholds**.",
+        "height": 680,
+        "width": 480,
+        "color": 5
+      },
+      "id": "a1000001-0001-4000-8000-000000000021",
+      "name": "Sticky Note - Stage 1 Triggers",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -250,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Google Maps Discovery & Chained Domain Enrichment\n1. **Scrape Businesses from Google Maps** collects active businesses that have a website URL.\n2. **Enrich Contacts, Ad Pixels & DMARC** consumes `data.defaultDatasetId` directly on Apify's cloud (`apifyDatasetId`), crawling up to 3 pages per domain to detect decision-maker emails, Meta/Google/GA4 tags, CMS stack, and SPF/DMARC gaps.\n3. **Fetch Enriched Lead Dataset** retrieves the clean JSON items.",
+        "height": 680,
+        "width": 790,
+        "color": 6
+      },
+      "id": "a1000001-0001-4000-8000-000000000022",
+      "name": "Sticky Note - Stage 2 Apify Chaining",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Deduplicate, Flatten & Qualify Leads\n**Normalize & Deduplicate Domains** cleans root domains, removes duplicates, and maps contact, pixel, DMARC, and pitch-angle fields into flat CRM columns.\n\n**Filter High-Intent Leads** routes only prospects whose `pitchScore` meets or exceeds your configured `minPitchScore` threshold.",
+        "height": 680,
+        "width": 520,
+        "color": 3
+      },
+      "id": "a1000001-0001-4000-8000-000000000023",
+      "name": "Sticky Note - Stage 3 Qualification",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Sync to Sheets, HubSpot & Slack\nHigh-scoring leads are written in parallel to:\n- **Google Sheets** (deduplicated upsert by `Domain`)\n- **HubSpot CRM** (Company record with technical pitch summary)\n- **Slack** (instant sales alert with missing pixels & DMARC status)",
+        "height": 680,
+        "width": 410,
+        "color": 4
+      },
+      "id": "a1000001-0001-4000-8000-000000000024",
+      "name": "Sticky Note - Stage 4 CRM & Alerts",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1630,
+        -160
       ]
     },
     {
       "parameters": {},
       "id": "a1000001-0001-4000-8000-000000000002",
-      "name": "Manual Trigger",
+      "name": "When clicking 'Execute workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -220,
-        60
+        -200,
+        100
       ]
     },
     {
@@ -45,12 +109,12 @@
         }
       },
       "id": "a1000001-0001-4000-8000-000000000003",
-      "name": "Weekly Schedule Trigger",
+      "name": "Weekly Monday Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        -220,
-        240
+        -200,
+        300
       ]
     },
     {
@@ -60,7 +124,7 @@
             {
               "id": "cfg-search",
               "name": "searchQuery",
-              "value": "tandarts Amsterdam",
+              "value": "digital agency Amsterdam",
               "type": "string"
             },
             {
@@ -92,25 +156,23 @@
         "options": {}
       },
       "id": "a1000001-0001-4000-8000-000000000004",
-      "name": "Search & Filter Config",
+      "name": "Set Search & Score Thresholds",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         40,
-        140
+        200
       ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/runs?waitForFinish=240",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -125,25 +187,29 @@
         }
       },
       "id": "a1000001-0001-4000-8000-000000000005",
-      "name": "Apify - Google Maps Scraper",
+      "name": "Scrape Businesses from Google Maps",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        300,
-        140
-      ]
+        320,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_APIFY_HEADER_CRED_ID",
+          "name": "Apify API Header Auth"
+        }
+      }
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/avenzodata~website-contact-pixel-enricher/runs?waitForFinish=300",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -158,51 +224,56 @@
         }
       },
       "id": "a1000001-0001-4000-8000-000000000006",
-      "name": "Apify - Contact & Pixel Enricher (Chained)",
+      "name": "Enrich Contacts, Ad Pixels & DMARC",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        560,
-        140
-      ]
+        580,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_APIFY_HEADER_CRED_ID",
+          "name": "Apify API Header Auth"
+        }
+      }
     },
     {
       "parameters": {
         "method": "GET",
         "url": "=https://api.apify.com/v2/datasets/{{ $json.data.defaultDatasetId }}/items?clean=true&format=json",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "options": {
           "timeout": 60000
         }
       },
       "id": "a1000001-0001-4000-8000-000000000007",
-      "name": "Fetch Enriched Dataset Items",
+      "name": "Fetch Enriched Lead Dataset",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        820,
-        140
-      ]
+        840,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_APIFY_HEADER_CRED_ID",
+          "name": "Apify API Header Auth"
+        }
+      }
     },
     {
       "parameters": {
-        "jsCode": "// Normalize enriched Apify dataset items into flat CRM-ready records\nconst config = $('Search & Filter Config').first().json;\nconst rawItems = $input.all().map((i) => i.json);\nconst leads = rawItems.flatMap((item) => (Array.isArray(item) ? item : [item]));\n\nconst seen = new Set();\nconst normalized = [];\n\nfor (const lead of leads) {\n  const domain = (lead.domain || lead.url || '').replace(/^https?:\\/\\/(www\\.)?/i, '').split('/')[0].toLowerCase();\n  if (!domain || seen.has(domain)) continue;\n  seen.add(domain);\n\n  const emails = Array.isArray(lead.emails) ? lead.emails : (lead.email ? [lead.email] : []);\n  const phones = Array.isArray(lead.phones) ? lead.phones : (lead.phone ? [lead.phone] : []);\n  const pixels = lead.pixels || lead.adPixels || {};\n  const dns = lead.dns || lead.dnsSecurity || {};\n  const pitchAngles = Array.isArray(lead.pitchAngles) ? lead.pitchAngles : [];\n  const pitchScore = Number(lead.pitchScore ?? 0);\n\n  normalized.push({\n    json: {\n      companyName: lead.companyName || lead.title || domain,\n      domain,\n      websiteUrl: lead.url || `https://${domain}`,\n      primaryEmail: emails[0] || '',\n      allEmails: emails.join(', '),\n      phone: phones[0] || '',\n      linkedinUrl: lead.socials?.linkedin || lead.linkedinUrl || '',\n      pitchScore,\n      minPitchScoreThreshold: Number(config.minPitchScore ?? 50),\n      hasMetaPixel: Boolean(pixels.metaPixel || pixels.facebookPixel),\n      hasGoogleAds: Boolean(pixels.googleAds),\n      hasGA4: Boolean(pixels.ga4 || pixels.googleAnalytics),\n      dmarcPolicy: dns.dmarcPolicy || (dns.hasDmarc ? 'present' : 'missing'),\n      emailProvider: dns.emailProvider || 'Unknown',\n      techStack: Array.isArray(lead.techStack) ? lead.techStack.join(', ') : '',\n      topPitchAngle: pitchAngles[0] || 'Digital tracking & deliverability audit opportunity',\n      allPitchAngles: pitchAngles.join(' | '),\n      sourceQuery: config.searchQuery,\n      slackChannel: config.slackChannel,\n      enrichedAt: lead.enrichedAt || new Date().toISOString()\n    }\n  });\n}\n\nreturn normalized;"
+        "jsCode": "// Normalize enriched Apify dataset items into flat CRM-ready records\nconst config = $('Set Search & Score Thresholds').first().json;\nconst rawItems = $input.all().map((i) => i.json);\nconst leads = rawItems.flatMap((item) => (Array.isArray(item) ? item : [item]));\n\nconst seen = new Set();\nconst normalized = [];\n\nfor (const lead of leads) {\n  const domain = (lead.domain || lead.url || '').replace(/^https?:\\/\\/(www\\.)?/i, '').split('/')[0].toLowerCase();\n  if (!domain || seen.has(domain)) continue;\n  seen.add(domain);\n\n  const emails = Array.isArray(lead.emails) ? lead.emails : (lead.email ? [lead.email] : []);\n  const phones = Array.isArray(lead.phones) ? lead.phones : (lead.phone ? [lead.phone] : []);\n  const pixels = lead.pixels || lead.adPixels || {};\n  const dns = lead.dns || lead.dnsSecurity || {};\n  const pitchAngles = Array.isArray(lead.pitchAngles) ? lead.pitchAngles : [];\n  const pitchScore = Number(lead.pitchScore ?? 0);\n\n  normalized.push({\n    json: {\n      companyName: lead.companyName || lead.title || domain,\n      domain,\n      websiteUrl: lead.url || `https://${domain}`,\n      primaryEmail: emails[0] || '',\n      allEmails: emails.join(', '),\n      phone: phones[0] || '',\n      linkedinUrl: lead.socials?.linkedin || lead.linkedinUrl || '',\n      pitchScore,\n      minPitchScoreThreshold: Number(config.minPitchScore ?? 50),\n      hasMetaPixel: Boolean(pixels.metaPixel || pixels.facebookPixel),\n      hasGoogleAds: Boolean(pixels.googleAds),\n      hasGA4: Boolean(pixels.ga4 || pixels.googleAnalytics),\n      dmarcPolicy: dns.dmarcPolicy || (dns.hasDmarc ? 'present' : 'missing'),\n      emailProvider: dns.emailProvider || 'Unknown',\n      techStack: Array.isArray(lead.techStack) ? lead.techStack.join(', ') : '',\n      topPitchAngle: pitchAngles[0] || 'Digital tracking & deliverability audit opportunity',\n      allPitchAngles: pitchAngles.join(' | '),\n      sourceQuery: config.searchQuery,\n      slackChannel: config.slackChannel,\n      enrichedAt: lead.enrichedAt || new Date().toISOString()\n    }\n  });\n}\n\nreturn normalized;"
       },
       "id": "a1000001-0001-4000-8000-000000000008",
-      "name": "Normalize & Flatten Leads",
+      "name": "Normalize & Deduplicate Domains",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1080,
-        140
+        1140,
+        200
       ]
     },
     {
@@ -218,7 +289,7 @@
             {
               "id": "cond-pitch-score",
               "leftValue": "={{ $json.pitchScore }}",
-              "rightValue": 50,
+              "rightValue": "={{ $json.minPitchScoreThreshold }}",
               "operator": {
                 "type": "number",
                 "operation": "gte"
@@ -230,12 +301,12 @@
         "options": {}
       },
       "id": "a1000001-0001-4000-8000-000000000009",
-      "name": "IF pitchScore >= 50",
+      "name": "Filter High-Intent Leads",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1340,
-        140
+        1400,
+        200
       ]
     },
     {
@@ -275,12 +346,12 @@
         "options": {}
       },
       "id": "a1000001-0001-4000-8000-000000000010",
-      "name": "Google Sheets - Upsert Qualified Lead",
+      "name": "Upsert Lead in Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        1640,
-        -40
+        1720,
+        40
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -302,12 +373,12 @@
         }
       },
       "id": "a1000001-0001-4000-8000-000000000011",
-      "name": "HubSpot - Create Company",
+      "name": "Create Company in HubSpot",
       "type": "n8n-nodes-base.hubspot",
       "typeVersion": 2.1,
       "position": [
-        1640,
-        140
+        1720,
+        200
       ],
       "credentials": {
         "hubspotAppToken": {
@@ -330,12 +401,12 @@
         }
       },
       "id": "a1000001-0001-4000-8000-000000000012",
-      "name": "Slack - Notify Hot Lead",
+      "name": "Send Hot Lead Alert to Slack",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        1640,
-        320
+        1720,
+        360
       ],
       "credentials": {
         "slackApi": {
@@ -347,98 +418,98 @@
   ],
   "pinData": {},
   "connections": {
-    "Manual Trigger": {
+    "When clicking 'Execute workflow'": {
       "main": [
         [
           {
-            "node": "Search & Filter Config",
+            "node": "Set Search & Score Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Weekly Schedule Trigger": {
+    "Weekly Monday Schedule": {
       "main": [
         [
           {
-            "node": "Search & Filter Config",
+            "node": "Set Search & Score Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Search & Filter Config": {
+    "Set Search & Score Thresholds": {
       "main": [
         [
           {
-            "node": "Apify - Google Maps Scraper",
+            "node": "Scrape Businesses from Google Maps",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Apify - Google Maps Scraper": {
+    "Scrape Businesses from Google Maps": {
       "main": [
         [
           {
-            "node": "Apify - Contact & Pixel Enricher (Chained)",
+            "node": "Enrich Contacts, Ad Pixels & DMARC",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Apify - Contact & Pixel Enricher (Chained)": {
+    "Enrich Contacts, Ad Pixels & DMARC": {
       "main": [
         [
           {
-            "node": "Fetch Enriched Dataset Items",
+            "node": "Fetch Enriched Lead Dataset",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch Enriched Dataset Items": {
+    "Fetch Enriched Lead Dataset": {
       "main": [
         [
           {
-            "node": "Normalize & Flatten Leads",
+            "node": "Normalize & Deduplicate Domains",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Normalize & Flatten Leads": {
+    "Normalize & Deduplicate Domains": {
       "main": [
         [
           {
-            "node": "IF pitchScore >= 50",
+            "node": "Filter High-Intent Leads",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "IF pitchScore >= 50": {
+    "Filter High-Intent Leads": {
       "main": [
         [
           {
-            "node": "Google Sheets - Upsert Qualified Lead",
+            "node": "Upsert Lead in Google Sheets",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HubSpot - Create Company",
+            "node": "Create Company in HubSpot",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Slack - Notify Hot Lead",
+            "node": "Send Hot Lead Alert to Slack",
             "type": "main",
             "index": 0
           }
@@ -453,7 +524,7 @@
     "saveManualExecutions": true,
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "10000001-0001-4000-8000-000000000001",
+  "versionId": "10000001-0001-4000-8000-000000000002",
   "meta": {
     "templateCredsSetupCompleted": false,
     "instanceId": "apify-empire-pad-b-workflow-01"
