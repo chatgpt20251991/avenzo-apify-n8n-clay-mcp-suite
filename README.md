@@ -25,11 +25,14 @@ Open-source B2B automation, compliance, and AI agent infrastructure built by **A
 | 9 | **Audio, Video & Podcast RSS Transcriber (Local Whisper + SRT/VTT)** | AI / Audio / Podcasts | https://apify.com/avenzodata/audio-podcast-transcriber |
 | 10 | **App Store & Google Play Intelligence (Apps, Charts & Reviews)** | Mobile / Product Intel | https://apify.com/avenzodata/appstore-googleplay-intel |
 
-## Technical Implementation Guides & Done-For-You Sprints (NL / EU)
+## Custom Software, Configurators & Done-For-You Sprints (NL / BE / EU)
 
-Published by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
+Built and maintained by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
 
-- [Free Website & Compliance Scan (within 5 hours by email) + EU n8n TCO Calculator](https://avenzodigital.nl/tools/)
+- [Interactive Product & Quote Configurators (13 Live Industry Demos)](https://avenzodigital.nl/configurator-laten-maken/)
+- [Custom Client Portals, Back-Office Apps & ERP Integrations](https://avenzodigital.nl/expertise/software-portalen/)
+- [Peppol BIS 3.0 (Belgium) & XRechnung 3.0.2 (Germany) UBL 2.1 E-Invoicing Bridge](https://avenzodigital.nl/peppol-xrechnung/)
+- [Free Website & Compliance Scan + EU Self-Hosted n8n Calculator](https://avenzodigital.nl/tools/)
 - [48-Hour Website Fixes, Pre-Consent Cookie Repairs & DMARC Hardening](https://avenzodigital.nl/website-fixes/)
 - [Technical SEO, GEO AI Search Visibility, Google Ads & Meta Ads](https://avenzodigital.nl/seo-marketing/)
 - [Google Consent Mode v2 & AP Cookie Compliance Guide](https://avenzodigital.nl/kennis/google-consent-mode-v2-ap-cookies/)
