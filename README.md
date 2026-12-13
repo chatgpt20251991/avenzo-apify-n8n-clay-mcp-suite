@@ -1,12 +1,14 @@
-# Avenzo Data: 10-Actor Apify Suite + n8n Workflows, Clay HTTP Recipes & MCP Server Config
+# Avenzo Data: Benelux ERP MCP Server, EU n8n Stack, Clay HTTP Recipes & 10-Actor Apify Suite
 
-Open-source automation templates, **3 plug-and-play n8n workflow JSONs**, **10 Clay HTTP API enrichment recipes**, and a **1-file Model Context Protocol (MCP) configuration** for Claude Desktop and Cursor powered by the **Avenzo Data 10-Actor Suite on Apify** (`https://apify.com/avenzodata`).
+Open-source B2B automation, compliance, and AI agent infrastructure built by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
 
-Built by **Avenzo Digital** (`https://avenzodigital.nl`). Zero secrets included; drop in your own `APIFY_TOKEN` and run.
+1. **`benelux-erp-mcp-server/`**: Standalone Streamable-HTTP Model Context Protocol (`@modelcontextprotocol/sdk`) server for **Bol.com Retailer API v10**, **AFAS Profit REST**, and **Teamleader Focus / Exact CRM** with Bearer auth, rate limiting, GDPR audit logging, and instant sandbox mode.
+2. **`eu-n8n-hetzner-stack/`**: Hardened single-tenant **EU Self-Hosted n8n Queue-Mode** Docker stack (Caddy 2 auto-TLS, Redis 7 BullMQ, PostgreSQL 16, UFW/Fail2ban provisioner, and AES-256 GPG backups for Hetzner EU).
+3. **`n8n-workflows/`**: **4 plug-and-play n8n workflow JSONs** (Google Maps to Enriched HubSpot/Slack CRM, Daily Competitor News Digest, ATS Hiring Signals Outbound, and EU Webshop GDPR/Consent Mode v2/WCAG/DMARC Compliance X-Ray).
+4. **`clay-recipes.md`**: Copy-paste Clay HTTP API column configurations and JSONPath mappings for all 10 Avenzo Data Apify Actors.
+5. **`mcp-config.json`**: Ready-to-use `stdio` and `remote` MCP config exposing all 10 Avenzo Data Actors inside Claude Desktop, Cursor, and Windsurf.
 
----
-
-## 10 Production Apify Actors (Pay-Per-Event + Tiered Store Discounts)
+## 10 Production Apify Actors (`110` Public Store Pages on Apify)
 
 | # | Actor | Category | Live Apify Store Link |
 | :-: | :--- | :--- | :--- |
@@ -21,32 +23,18 @@ Built by **Avenzo Digital** (`https://avenzodigital.nl`). Zero secrets included;
 | 9 | **Audio, Video & Podcast RSS Transcriber (Local Whisper + SRT/VTT)** | AI / Audio / Podcasts | https://apify.com/avenzodata/audio-podcast-transcriber |
 | 10 | **App Store & Google Play Intelligence (Apps, Charts & Reviews)** | Mobile / Product Intel | https://apify.com/avenzodata/appstore-googleplay-intel |
 
----
+## Technical Implementation Guides & Done-For-You Sprints (NL / EU)
 
-## What Is Inside This Repository
+Published by **Avenzo Digital** ([avenzodigital.nl](https://avenzodigital.nl)):
 
-1. **`n8n-workflows/`** (4 importable JSON blueprints):
-   - `01-google-maps-to-enriched-crm.json`: Google Maps -> Contact/Ad-Pixel/DMARC Enricher via `apifyDatasetId` -> Pitch Score filter -> HubSpot, Google Sheets & Slack.
-   - `02-brand-competitor-news-digest.json`: Daily brand & competitor news -> clean Markdown -> deduplication -> OpenAI Executive Summary -> Slack & Email.
-   - `03-ats-hiring-signals-outbound.json`: Weekly ATS hiring velocity scan -> high-intent filter -> Contact Enricher -> Clay Webhook & HubSpot.
-   - `04-eu-webshop-xray-compliance-pipeline.json`: Automated EU Webshop X-Ray (AP pre-consent cookies, Consent Mode v2, EAA WCAG 2.2, DMARC) + GEO AI Search Visibility audit.
-2. **`clay-recipes.md`**: Copy-paste Clay HTTP API column configurations + JSONPath extractions for all 10 Apify Actors.
-3. **`mcp-config.json`**: Ready-to-use `stdio` and `remote` MCP server config to expose all 10 Actors directly inside Claude Desktop, Cursor, or Windsurf.
-
-## Technical Implementation Guides (NL / EU)
-
-Published by **Avenzo Digital** ([avenzodigital.nl/kennis/](https://avenzodigital.nl/kennis/)):
-
+- [Free Website & Compliance Scan (within 5 hours by email) + EU n8n TCO Calculator](https://avenzodigital.nl/tools/)
+- [48-Hour Website Fixes, Pre-Consent Cookie Repairs & DMARC Hardening](https://avenzodigital.nl/website-fixes/)
+- [Technical SEO, GEO AI Search Visibility, Google Ads & Meta Ads](https://avenzodigital.nl/seo-marketing/)
 - [Google Consent Mode v2 & AP Cookie Compliance Guide](https://avenzodigital.nl/kennis/google-consent-mode-v2-ap-cookies/)
 - [EAA & WCAG 2.2 AA Webshop Checklist](https://avenzodigital.nl/kennis/eaa-wcag-2-2-webshop-checklist/)
-- [GEO & AI Search Visibility (ChatGPT, Perplexity & Google AI)](https://avenzodigital.nl/kennis/geo-ai-vindbaarheid-chatgpt-perplexity/)
-- [SPF, DKIM & DMARC Setup Guide (p=reject without spam)](https://avenzodigital.nl/kennis/spf-dkim-dmarc-zakelijke-mail/)
-- [Done-for-you 48h Website Fixes & Compliance Sprints](https://avenzodigital.nl/website-fixes/) · [SEO, GEO, Google Ads & Meta Ads](https://avenzodigital.nl/seo-marketing/)
-
-## Quick Start (MCP for Claude Desktop & Cursor)
-
-Copy `mcp-config.json` into your MCP configuration file and set your Apify token (`https://console.apify.com/settings/integrations`).
+- [GEO & AI Search Visibility Guide (ChatGPT, Perplexity & Google AI)](https://avenzodigital.nl/kennis/geo-ai-vindbaarheid-chatgpt-perplexity/)
+- [SPF, DKIM & DMARC Enforcement Guide](https://avenzodigital.nl/kennis/spf-dkim-dmarc-zakelijke-mail/)
 
 ## License
 
-MIT License. Maintained by [Avenzo Data](https://apify.com/avenzodata) · [Avenzo Digital](https://avenzodigital.nl).
+MIT License. Maintained by [Avenzo Digital](https://avenzodigital.nl) and [Avenzo Data on Apify](https://apify.com/avenzodata).

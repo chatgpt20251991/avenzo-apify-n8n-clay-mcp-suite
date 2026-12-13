@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.chatgpt20251991/benelux-erp-apify-mcp",
+  "description": "Streamable-HTTP MCP server for Bol.com Retailer v10, AFAS Profit, Teamleader/Exact CRM, and Avenzo's 10-Actor B2B & EU Compliance Suite.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/chatgpt20251991/avenzo-apify-n8n-clay-mcp-suite",
+    "source": "github",
+    "subfolder": "benelux-erp-mcp-server"
+  },
+  "version": "1.2.0"
+}

@@ -1,0 +1,77 @@
+# ==============================================================================
+# Caddy 2 Reverse Proxy — Automatic Let's Encrypt TLS + Hardened Security Headers
+# ==============================================================================
+
+{
+	email {$ACME_EMAIL}
+	# Use TLS 1.2+ with modern ciphers (Caddy default is already A+ SSL Labs)
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+{$N8N_HOST} {
+	encode zstd gzip
+
+	# Protect against oversized payload DoS while allowing normal binary webhooks
+	request_body {
+		max_size 50MB
+	}
+
+	# Hardened HTTP Security Headers (HSTS + Clickjacking + MIME Sniffing)
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+		-X-Powered-By
+	}
+
+	# Block accidental public exposure of metrics if ever toggled
+	@blocked path /metrics
+	respond @blocked 403
+
+	# Proxy all traffic (UI, REST API, Webhooks, WebSockets, SSE) to n8n-main
+	reverse_proxy n8n-main:5678 {
+		# Required for n8n live execution streaming (SSE) & push events
+		flush_interval -1
+		transport http {
+			dial_timeout 10s
+			read_timeout 300s
+			write_timeout 300s
+		}
+		header_up Host {upstream_hostport}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	log {
+		output file /var/log/caddy/n8n-access.log {
+			roll_size 25mb
+			roll_keep 10
+			roll_keep_for 336h
+		}
+		format json
+	}
+}
+
+# ------------------------------------------------------------------------------
+# Optional: Public Uptime Kuma Status Page (enable --profile monitoring)
+# Uncomment the block below ONLY after pointing DNS A-record for KUMA_HOST
+# ------------------------------------------------------------------------------
+# {$KUMA_HOST} {
+# 	encode zstd gzip
+# 	header {
+# 		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+# 		X-Content-Type-Options "nosniff"
+# 		X-Frame-Options "SAMEORIGIN"
+# 		Referrer-Policy "strict-origin-when-cross-origin"
+# 		-Server
+# 	}
+# 	reverse_proxy uptime-kuma:3001 {
+# 		flush_interval -1
+# 	}
+# }

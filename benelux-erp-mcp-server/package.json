@@ -1,0 +1,19 @@
+{
+  "name": "nl-mkb-mcp-starter",
+  "version": "1.0.0",
+  "description": "Custom NL MKB Remote Streamable-HTTP MCP Server Starter Kit (Bol.com Retailer v10, AFAS Profit REST, Teamleader Focus / Exact) with Bearer Auth, Rate Limiting & AVG Audit Logging.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "SANDBOX_MODE=true node src/server.mjs",
+    "test:e2e": "node scripts/test-mcp-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}
